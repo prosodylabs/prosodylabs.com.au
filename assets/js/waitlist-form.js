@@ -106,8 +106,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         const successMessage = document.createElement('div');
                         successMessage.className = 'form-success';
                         successMessage.innerHTML = `
-                        <p><strong>Thank you for joining the Yarn waitlist!</strong></p>
-                        <p>We've received your request and will be in touch soon with updates about Yarn's availability.</p>
+                        <p><strong>Thank you for getting in touch!</strong></p>
+                        <p>We've received your message and will be in touch soon.</p>
                         <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-text-muted);">
                             You should receive a confirmation email shortly.
                         </p>
@@ -139,14 +139,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     const errorMessage = document.createElement('div');
                     errorMessage.className = 'form-error';
 
-                    const subject = encodeURIComponent('Yarn Waitlist Request - ' + formData.name);
+                    const subject = encodeURIComponent('Prosody Labs Enquiry - ' + formData.name);
                     const body = encodeURIComponent(
-                        `New waitlist request:\n\n` +
+                        `New enquiry:\n\n` +
                         `Name: ${formData.name}\n` +
                         `Email: ${formData.email}\n` +
                         (formData.notes ? `Notes: ${formData.notes}\n` : '') +
                         `\nTimestamp: ${new Date().toLocaleString()}\n` +
-                        `Source: Website waitlist form`
+                        `Source: Website contact form`
                     );
                     const mailtoLink = `mailto:${waitlistRecipient}?subject=${subject}&body=${body}`;
 
