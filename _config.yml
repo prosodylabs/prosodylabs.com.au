@@ -21,7 +21,7 @@
 title: Prosody Labs
 email: info@prosodylabs.com.au
 description: >-
-  Prosody Labs is building Yarn, Australia's sovereign AI inference platform that keeps sensitive workloads onshore with transparent performance, privacy by design, and a human-centred approach.
+  Prosody Labs builds sovereign AI inference infrastructure and conducts alignment research from Western Australia. Yarn keeps sensitive workloads onshore; Kairos is architectural alignment research emerging from a UWA PhD programme.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://prosodylabs.com.au" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: prosodylabs
