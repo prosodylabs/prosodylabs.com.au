@@ -1,14 +1,10 @@
 name: Build Website Image
 
+# Manual-only since the 2026-07 walk-back: the product site is archived and
+# nothing deploys its image (metal-apps suspended, image-automation CRs gone).
+# The landing page deploys from landing/ via ConfigMap, not this image.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '**'
-      - '!.github/**'
-      - '.github/workflows/build-website.yml'
-      - '!VERSION'
-      - '!README.md'
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io

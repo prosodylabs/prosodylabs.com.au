@@ -1,8 +1,7 @@
 name: Deploy Next.js to GitHub Pages
 
+# Manual-only since the 2026-07 walk-back (see build-website.yml).
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
