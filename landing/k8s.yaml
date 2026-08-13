@@ -1,15 +1,17 @@
 # Minimal landing page for prosodylabs.com.au (+www) — the 2026-07 walk-back.
 #
-# Deliberately UNMANAGED by flux: the flux-owned website Deployment (metal-apps,
-# currently suspended) stays at replicas 0; these pods carry the same
-# app.kubernetes.io/name=website label, so the existing flux-owned Service and
-# Ingress (and the auto-renewing website-tls cert) route to them without any
-# edit to flux-owned objects. If metal-apps is ever resumed AND the product
-# website deployment scaled back up, both would serve — scale one to zero.
+# SUPERSEDED 2026-08-13, kept for reference only — do not apply this file.
 #
-# Source of truth for the page: landing/index.html in this repo. Redeploy:
-#   kubectl create configmap landing-html -n yarn --from-file=index.html \
-#     --dry-run=client -o yaml | kubectl apply -f -
+# It was originally deliberately unmanaged by flux, on the assumption that the
+# metal-apps kustomization would stay suspended. metal-apps was resumed on
+# 2026-08-06, the product website Deployment came back up, and the apex served
+# the retired marketing site for a week. The live manifests now live in
+# prosodylabs/infrastructure at deployments/apps/yarn/landing/, where flux
+# owns them and holds the product site at replicas 0.
+#
+# landing/index.html in this repo remains the source of truth for the page's
+# content, but changing it no longer changes the live site on its own: copy it
+# into the ConfigMap in the infrastructure repo, push, then
 #   kubectl rollout restart deploy/landing -n yarn
 apiVersion: apps/v1
 kind: Deployment
