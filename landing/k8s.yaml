@@ -9,10 +9,11 @@
 # prosodylabs/infrastructure at deployments/apps/yarn/landing/, where flux
 # owns them and holds the product site at replicas 0.
 #
-# landing/index.html in this repo remains the source of truth for the page's
-# content, but changing it no longer changes the live site on its own: copy it
-# into the ConfigMap in the infrastructure repo, push, then
-#   kubectl rollout restart deploy/landing -n yarn
+# The live page is deployments/apps/yarn/landing/index.html in
+# prosodylabs/infrastructure (a configMapGenerator hash-rolls the pods on any
+# content change — no kubectl step). To change the page: edit that file,
+# commit, push; keep landing/index.html here byte-identical so the page's
+# history stays with this repo. Editing the cluster directly gets reverted.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
