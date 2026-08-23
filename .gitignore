@@ -1,0 +1,28 @@
+# Jekyll (legacy)
+_site
+.sass-cache
+.jekyll-cache
+.jekyll-metadata
+vendor
+
+# Next.js
+.next/
+out/
+
+# Dependencies
+node_modules/
+bun.lockb
+
+# Build
+*.tsbuildinfo
+next-env.d.ts
+
+# Env
+.env*.local
+
+# Backend (legacy)
+backend/data/
+
+# OS
+.DS_Store
+Thumbs.db
