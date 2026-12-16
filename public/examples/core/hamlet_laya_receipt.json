@@ -1,0 +1,21 @@
+{
+  "schema": "verse-judge-receipt/1",
+  "judge_id": "laya-hamlet-speech-act",
+  "model_ref": "hf:convaiinnovations/laya-multilingual@0.5",
+  "kind": "decision_model",
+  "question_type": "choice",
+  "mask": {
+    "kind": "full_passage"
+  },
+  "input_digest": "sha256:f9c9367c972e3750ae279a9b111ca6efa8601a7f10ecb20b61fb8b414090eb7e",
+  "options_digest": "sha256:81dc757e5c44221423bc3ec999fd4b8dd0f2d146b53c4f0b8c9225b3ea33286f",
+  "chosen": "command",
+  "prob_bp": 9100,
+  "prediction_set": [
+    "command"
+  ],
+  "abstained": false,
+  "unbound": false,
+  "swapped_options_digest": "sha256:54944ceb6cf89056a026e987a4f194f97cfd5da72abbf3a840d33cf548f0ffc4",
+  "swapped_chosen": "command"
+}

@@ -130,6 +130,11 @@ main { flex: 1; }
 .reader h2 { font-size: 2.15rem; margin: 2.55rem 0 1rem; }
 .reader h3 { font-size: 1.62rem; margin: 1.7rem 0 .55rem; }
 .reader p + p, .reader p + .action, .reader .actions { margin-top: 1.2rem; }
+.reader blockquote { margin: 1.35rem 0; padding: .15rem 0 .15rem 1.15rem; border-left: 2px solid var(--orange); color: #3a3630; font-style: italic; }
+.reader blockquote + p, .reader pre + p, .reader pre + ul, .reader details + p { margin-top: 1.2rem; }
+.reader details { margin: 1.4rem 0; padding: .95rem 1.15rem; background: var(--surface); border-left: 2px solid var(--blue); font-family: var(--sans); font-size: .92rem; line-height: 1.5; }
+.reader details summary { cursor: pointer; font-weight: 500; color: var(--blue); }
+.reader details pre { margin-top: .85rem; padding: .85rem 1rem; background: var(--paper); border: 1px solid var(--rule); font-size: .8rem; }
 .reader .eyebrow { margin-bottom: 1.2rem; }
 .reader .lead { font-size: 1.55rem; line-height: 1.38; letter-spacing: -.013em; }
 .reader p a, .reader li a { color: var(--blue); text-decoration: underline; text-decoration-color: #a8b6ce; }

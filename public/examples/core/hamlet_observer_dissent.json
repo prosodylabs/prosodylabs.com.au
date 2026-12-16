@@ -1,0 +1,17 @@
+{
+  "op": "check_observer",
+  "domain": [
+    "joined",
+    "divided"
+  ],
+  "passing": [
+    "divided"
+  ],
+  "observer": {
+    "observer": "ListenerA",
+    "compatible": [
+      "divided"
+    ],
+    "covered": true
+  }
+}
