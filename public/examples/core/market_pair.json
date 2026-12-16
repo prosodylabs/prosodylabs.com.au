@@ -1,10 +1,41 @@
 {
   "op": "check_pair",
   "brief": {
-    "words": ["Before", "nine", "the", "market", "stalls", "by", "the", "archway", "open", "their", "canvas", "awnings."],
-    "allowed": [[2, 5], [2, 8]]
+    "words": [
+      "Before",
+      "nine",
+      "the",
+      "market",
+      "stalls",
+      "by",
+      "the",
+      "archway",
+      "open",
+      "their",
+      "canvas",
+      "awnings."
+    ],
+    "allowed": [
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        8
+      ]
+    ]
   },
-  "plan": { "sites": [2, 5], "anchors": ["nine", "stalls"] },
+  "plan": {
+    "sites": [
+      2,
+      5
+    ],
+    "anchors": [
+      "nine",
+      "stalls"
+    ]
+  },
   "out": [
     "Before nine\nthe market stalls by the archway open their canvas awnings.",
     "Before nine the market stalls\nby the archway open their canvas awnings."
