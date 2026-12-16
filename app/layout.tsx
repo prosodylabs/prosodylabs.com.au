@@ -1,52 +1,21 @@
-import type { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import "./globals.css"
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-})
+import type { Metadata } from 'next'
+import { Header } from '@/components/header'
+import { Footer } from '@/components/footer'
+import './globals.css'
 
 export const metadata: Metadata = {
-  title: {
-    default: "Prosody Labs — Sovereign AI Infrastructure",
-    template: "%s | Prosody Labs",
-  },
-  description:
-    "Australian AI infrastructure for research and enterprise. GPU compute, model hosting, and training — with data that stays in Australia.",
-  icons: {
-    icon: "/favicon.svg",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_AU",
-    siteName: "Prosody Labs",
-    title: "Prosody Labs — Sovereign AI Infrastructure",
-    description:
-      "Australian AI infrastructure for research and enterprise. GPU compute, model hosting, and training — with data that stays in Australia.",
-  },
+  title: { default: 'Prosody Labs', template: '%s · Prosody Labs' },
+  description: 'An independent research laboratory in Perth, Western Australia, working on language, prosody, interactive voice companions and non-linear recurrent architectures.',
+  icons: { icon: '/mochi/icon.svg' },
 }
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-}
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} font-sans antialiased`}>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-      </body>
-    </html>
-  )
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en-AU">
+    <body>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" className="wrap">{children}</main>
+      <Footer />
+    </body>
+  </html>
 }
