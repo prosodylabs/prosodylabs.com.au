@@ -10,6 +10,7 @@ const upstream = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch(req) {
   return new Response('public:' + pathname)
 } })
 afterAll(() => upstream.stop())
+const edition = Bun.file('out/blog/verse/edition.json')
 const serve = site({ origin: upstream.url })
 const get = path => serve(new Request(`http://site.test${path}`, { headers: { cookie: 'private=example', authorization: 'example' } }))
 
@@ -21,12 +22,31 @@ test('all programme pages have distinct, usable headings', async () => {
 })
 
 test('unreleased routes and downloads stay offline', async () => {
-  for (const path of ['/verse/', '/research/verse/', '/blog/verse/', '/editions/verse/paper.pdf',
+  for (const path of ['/verse/', '/research/verse/', '/editions/verse/paper.pdf',
     '/editions/verse/article.html', '/examples/core/tempest_pair.json']) {
     expect((await get(path)).status).toBe(404)
   }
   for (const path of ['/', '/about/', '/research/', '/research/mimir/', '/research/wren/', '/privacy/']) {
-    expect(await (await get(path)).text()).not.toMatch(/\bVerse\b|Reading Desk/i)
+    expect(await (await get(path)).text()).not.toMatch(/Reading Desk|verse\.prosodylabs\.com\.au/)
+  }
+})
+
+test('only an explicit article build lists the post; review bundles cannot run in public mode', async () => {
+  const enabled = await edition.exists()
+  for (const path of ['/', '/research/']) {
+    expect((await (await get(path)).text()).includes('href="/blog/verse/"')).toBe(enabled)
+  }
+  const article = await get('/blog/verse/')
+  if (!enabled) return expect(article.status).toBe(404)
+  const html = await article.text()
+  expect(html).toContain('id="breaks"')
+  expect(html).toContain('id="pronunciation"')
+  expect(html).not.toContain('verse.prosodylabs.com.au')
+  expect((await get('/blog/verse/article.pdf')).headers.get('content-type')).toBe('application/pdf')
+  expect((await get('/blog/verse/Try.lean')).headers.get('content-disposition')).toContain('attachment')
+  if ((await edition.json()).review) {
+    expect(html).not.toMatch(/Today we are releasing|workflow are open|href="https:\/\/github.com\/prosodylabs\/verse/)
+    expect(() => site({ preview: false })).toThrow('Private article')
   }
 })
 
@@ -45,6 +65,7 @@ test('demo links go to the sign-in service; callback parameters stay on the same
     expect((await get('/' + query)).headers.get('location')).toBe('/mochi/' + query)
   }
   expect(await (await get('/api/spotify/config')).json()).toEqual({})
+  if (await edition.exists() && (await edition.json()).review) return
   const live = site({ origin: upstream.url, preview: false })
   expect(await (await live(new Request('https://site.test/api/spotify/config'))).json()).toEqual({ client_id: 'fixture' })
 })

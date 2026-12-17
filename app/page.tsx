@@ -1,4 +1,4 @@
-import { Programmes } from '@/components/ledger'
+import { Blog, Programmes } from '@/components/ledger'
 import { Action, Arrow } from '@/components/links'
 import { Resonator } from '@/components/resonator'
 import { freehand } from '@/lib/research'
@@ -21,6 +21,7 @@ export default function Home() {
       <div className="section-heading"><h2>Research</h2><Action href="/research/" label="All research" /></div>
       <Programmes />
     </section>
+    <Blog />
     <section className="instruments">
       <div className="section-heading"><h2>Software &amp; experiments</h2></div>
       <div className="instrument-list">

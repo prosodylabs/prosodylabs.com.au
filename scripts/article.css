@@ -1,0 +1,23 @@
+/* Retain the article's original exercises and reading measure. */
+body { background: #fbf8f2; color: #1a1a1a; overflow-wrap: anywhere; padding-top: 2rem; }
+nav, aside { font: .95rem/1.6 system-ui; margin-bottom: 1.5rem; }
+aside { padding: .8rem 1rem; border-left: 2px solid #d97b28; background: #f4efe6; }
+a { color: #2c4f8a; text-underline-offset: .16em; }
+header { border-top: 1px solid #dcd7cd; }
+header > small:first-child { display: none; }
+pre { white-space: pre; overflow: auto; }
+section { min-width: 0; }
+select { max-width: 100%; }
+@media (max-width: 480px) {
+  .text { font-size: .72rem; padding-inline: .5rem; }
+}
+nav { display:flex; gap:.6rem 1.2rem; flex-wrap:wrap; }
+nav a:first-child { font-weight:650; margin-right:auto; color:inherit; text-decoration:none; }
+header { border-color:#d4cbbe; }
+header h1 { font-size:clamp(2.15rem,5vw,3.2rem); text-wrap:balance; }
+.jump { font: 1rem/1.6 system-ui; margin-top:1.5rem; }
+label { min-width:0; }
+section { scroll-margin-top:1.2rem; }
+.text { white-space:pre-wrap; }
+.math { overflow-wrap:anywhere; }
+@media print { nav, aside, .jump { display:none; } }

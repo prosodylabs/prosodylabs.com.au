@@ -32,3 +32,19 @@ callbacks return to `/mochi/`. The preview enables embeds but disables Spotify
 account sign-in since the registered return URL is on the production origin.
 `SITE_MODE=public` enables the real OAuth configuration only when deploying
 on that registered origin. It does not publish a site or change ingress auth.
+
+## One interactive article
+
+`DOCUMENTS=$HOME/Documents bun run article` builds a **private review** export from
+committed `verse-blog` and `verse` main snapshots. Use the blog's Lean, Pandoc,
+LaTeX and uv build environment. Only the post, PDF, Lean examples and build
+metadata go in `out/blog/verse/`. The print and web versions share a temporary
+availability correction. No changes are made to Editor, and no private application,
+notebook, technical paper or credentials belong in the export. Run `bun run test`
+then serve `out/` with `server.mjs` behind SSO. Do not serve a review export
+from a public static file host. The server rejects it in `SITE_MODE=public`.
+
+After editorial approval and release of the code and issue tracker, rebuild with
+`ARTICLE_RELEASE=yes bun run article` for the unmodified announcement. This checks
+anonymous access but does not publish anything. A normal `bun run build` skips the
+post entirely; keep `out/` out of Git and the container context.
