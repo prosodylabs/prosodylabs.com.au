@@ -46,7 +46,7 @@ export default function VerseBlogPost() {
       <dt>Date</dt><dd><time dateTime="2026-12-16">16 December 2026</time></dd>
       <dt>Affiliation</dt><dd>The University of Western Australia / Prosody Labs</dd>
       <dt>Verified</dt><dd><code>verse check</code> · 31/31 rules · <code>QED</code> (prospective spec commit <code>4efb067</code>)</dd>
-      <dt>Core</dt><dd>Pure Verse v0.3 · Lean 4.14.0 (36 public theorems, 3 private lemmas)</dd>
+      <dt>Core</dt><dd>Pure Verse v0.3 · Lean 4.14.0 (36 proved theorems)</dd>
     </dl>
     <Links links={[
       { label: 'NeurIPS-style Paper', href: '/research/verse/' },
