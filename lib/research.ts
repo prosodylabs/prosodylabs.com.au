@@ -35,25 +35,25 @@ type Software = Entry & { repository: string; description: string }
 export const research: (Publication | Software)[] = [
   {
     slug: 'verse',
-    title: 'Verse: A Mechanised Verification Core for Textual Structure, Empirical Warrant, and Spoken Prosody',
+    title: 'Verse: A Typed Verification Data Model and Lean 4 Core for Soft Constraints in Code, Text, and Speech',
     date: '2026-12',
     author: 'Jordan Hill',
     affiliation: 'The University of Western Australia / Prosody Labs',
     status: 'Working preprint · NeurIPS-style arXiv preparation',
     licence: 'MIT (software)',
-    summary: 'A 36-theorem Lean 4.14.0 verification core separating formal textual rules, monotone empirical warrant, dissenting observers, and non-elevating judge receipts.',
+    summary: 'An ongoing project proposing a Lean-inspired typed verification data model and 36-theorem Lean 4.14.0 core for soft constraints against AI slop across code, text, and speech.',
     links: [
       { label: 'Paper', href: '/research/verse/' },
       { label: 'Blog post', href: '/blog/verse/' },
       { label: 'GitHub', href: verseRepo },
       { label: 'Reading Desk', href: desk },
     ],
-    abstract: 'Two readers can agree on every word of Shakespeare’s “To be, or not to be, that is the question:” and disagree about whether a medial phrase boundary falls before “that”. Pure Verse isolates a 36-theorem Lean 4.14.0 core from reinforcement-learning harnesses and neural inference. It verifies paired line-break edits by reflection, ranks corpus and grammar standing on a proved-monotone four-grade warrant scale orthogonal to lookup and rule errors, preserves dissenting observer readings, and checks canonical SHA-256 judge receipts in two phases before proving that composed judged verdicts never elevate to purely formal.',
+    abstract: 'When post-training moves beyond hard pass/fail checks into softer prose and coding goals, language models default to AI slop while mixed verifiers fold formal rules, empirical conventions, reviewer dissent, and preference scores into one scalar. Verse is an ongoing research project proposing a typed verification data model and Lean-inspired kernel boundary isolating deterministic checking from training loops and neural inference across poetic form, spoken prosody, codebase style, plan-bound refactoring, and maintainability preferences. Its initial Lean 4.14.0 core compiles 36 public theorems (3 private helper lemmas) under standard axioms: reflection equivalence for a paired line-break checker, a proved-monotone four-grade empirical warrant scale kept off the axis of contradictions and lookup errors, observer-indexed compatibility preserving dissenting readings, and two-phase 64-hex SHA-256 judge-receipt validation with proved trust-tier non-elevation.',
     contributions: [
-      'Pure verification boundary and diagnostic blame rule separating Lean 4.14.0 checking (36 public theorems, 3 private lemmas, zero custom axioms) from external RLVR policies.',
-      'Reflection-verified paired line-break checker binding declared plans to verbatim outputs, illustrated on Shakespeare’s The Tempest (IV.1.156–158), alongside stand-off quotation projection.',
+      'Background analysis of AI slop, surface suppression, and scalar writing-quality reward models, plus a pure verification boundary and diagnostic blame rule separating Lean 4.14.0 checking (36 public theorems, 3 private lemmas, zero custom axioms) from external RLVR policies.',
+      'Reflection-verified paired line-break checker binding declared plans to verbatim outputs, illustrated on Shakespeare’s The Tempest (IV.1.156–158), alongside stand-off quotation projection and its parallel for plan-bound code refactoring.',
       'Pinned empirical backbones with four-grade warrant (Direct > Scoped > Analogy > Unattested) and machine-checked monotonicity proofs under corpus and non-contradicting grammar extension, grounded in Smyth §1349 and Xenophon’s Symposium.',
-      'Per-observer compatibility preserving dissenting readings on Hamlet (III.1.56), two-phase canonical SHA-256 judge-receipt checking on Hamlet (I.5.91, 110–112) with proved trust-tier non-elevation, plus multi-tradition corpus (20/20 recall, 10/10 mutants), Mimir speech-codec (26 LibriSpeech clips), and 19-word metrical shortcut diagnostics.',
+      'Per-observer compatibility preserving dissenting readings on Hamlet (III.1.56), two-phase 64-hex SHA-256 judge-receipt checking on Hamlet (I.5.91, 110–112) with proved trust-tier non-elevation, plus multi-tradition corpus (20/20 recall, 10/10 mutants), Mimir speech-codec (26 LibriSpeech clips), and 19-word metrical shortcut diagnostics.',
     ],
     figure: 'verse',
     resources: [
@@ -67,8 +67,8 @@ export const research: (Publication | Software)[] = [
     access: verseAccess,
     bibtex: `@unpublished{hill2026verse,
   author = {Hill, Jordan},
-  title  = {Verse: A Mechanised Verification Core for Textual Structure,
-            Empirical Warrant, and Spoken Prosody},
+  title  = {Verse: A Typed Verification Data Model and {Lean~4} Core for Soft
+            Constraints in Code, Text, and Speech},
   year   = {2026},
   month  = dec,
   note   = {Working preprint},

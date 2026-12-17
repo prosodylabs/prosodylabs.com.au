@@ -7,14 +7,14 @@ import { desk, verseAccess, verseRepo, wiki } from '@/lib/research'
 
 export const metadata = {
   title: 'What a Checker Can Settle',
-  description: 'A companion essay to Pure Verse v0.3—grounded in Shakespeare and Xenophon, refined with Argon, and checked prospectively against its own 31-rule Verse specification.',
+  description: 'A companion essay to Verse—arguing for a Lean-inspired typed verification core against AI slop across code, text, and speech, checked prospectively against its own 31-rule Verse specification.',
 }
 
 const sectionMeta = [
   { heading: null },
   { heading: 'Blame attribution, stand-off spans, and Prospero’s line breaks' },
-  { heading: 'Manuscript silence is not ungrammaticality' },
-  { heading: 'Dissenting listeners and the neural codec between them' },
+  { heading: 'Corpus silence is not a rule contradiction' },
+  { heading: 'Dissenting observers and the neural codec between them' },
   { heading: 'Closed-option judges, SHA-256 receipts, and the 19-word shortcut' },
   { heading: 'Checking this post with Verse—and where formal checking stops' },
 ]
@@ -39,7 +39,7 @@ export default function VerseBlogPost() {
     </p>
     <h1>What a Checker Can Settle</h1>
     <p className="lead">
-      Why formal verification for text, historical corpora, and spoken prosody requires separating a small Lean 4 core from training heuristics, empirical lookups, and neural judges—using Shakespeare, Xenophon, and this essay’s own prospective Verse contract.
+      Why verifiable evaluation against AI slop across softer coding tasks, prose, historical corpora, and spoken prosody calls for something like Lean for style—separating a small Lean 4 core from training heuristics, empirical lookups, and neural judges, illustrated through Shakespeare, Xenophon, and this essay’s own prospective Verse contract.
     </p>
     <dl className="metadata">
       <dt>Author</dt><dd>Jordan Hill</dd>
