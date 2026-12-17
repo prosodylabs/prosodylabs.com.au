@@ -14,22 +14,19 @@ const serve = site({ origin: upstream.url })
 const get = path => serve(new Request(`http://site.test${path}`, { headers: { cookie: 'private=example', authorization: 'example' } }))
 
 test('all programme pages have distinct, usable headings', async () => {
-  for (const [path, title] of [['/research/wren/', 'Wren'], ['/research/mimir/', 'Mimir'], ['/verse/', 'Verse']]) {
+  for (const [path, title] of [['/research/wren/', 'Wren'], ['/research/mimir/', 'Mimir']]) {
     expect(await (await get(path)).text()).toContain(`<h1>${title}</h1>`)
   }
   expect(await (await get('/research/')).text()).not.toContain('FreeHand')
 })
 
-test('interactive article and PDF are available together, or neither is advertised', async () => {
-  const homepage = await (await get('/')).text()
-  const article = await get('/blog/verse/')
-  if (await Bun.file('out/editions/verse/index.json').exists()) {
-    expect(homepage).toContain('/blog/verse/')
-    expect(await article.text()).toContain('id="stress"')
-    for (const pdf of ['paper', 'blog']) expect((await get(`/editions/verse/${pdf}.pdf`)).headers.get('content-type')).toContain('application/pdf')
-  } else {
-    expect(homepage).not.toContain('/blog/verse/')
-    expect(article.headers.get('location')).toBe('/verse/')
+test('unreleased routes and downloads stay offline', async () => {
+  for (const path of ['/verse/', '/research/verse/', '/blog/verse/', '/editions/verse/paper.pdf',
+    '/editions/verse/article.html', '/examples/core/tempest_pair.json']) {
+    expect((await get(path)).status).toBe(404)
+  }
+  for (const path of ['/', '/about/', '/research/', '/research/mimir/', '/research/wren/', '/privacy/']) {
+    expect(await (await get(path)).text()).not.toMatch(/\bVerse\b|Reading Desk/i)
   }
 })
 

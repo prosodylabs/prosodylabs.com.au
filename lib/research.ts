@@ -11,8 +11,4 @@ export const programmes = [
     name: 'Mimir', field: 'Speech coding', href: '/research/mimir/',
     question: 'How much of a voice can we keep when we compress it?',
   },
-  {
-    name: 'Verse', field: 'Formal verification', href: '/verse/',
-    question: 'If you ask for a pause after a particular word, how do you check that you got one?',
-  },
 ]

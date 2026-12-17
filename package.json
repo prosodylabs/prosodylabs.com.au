@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "edition": "uv run --no-project python scripts/prepare.py",
     "start": "bun server.mjs",
     "test": "bun test scripts",
     "dev": "next dev",

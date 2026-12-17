@@ -13,7 +13,7 @@ export default function Privacy() {
     <h2>Music</h2>
     <p>If you use the Spotify player or connect an account, your browser communicates with Spotify. Its <a href="https://www.spotify.com/legal/privacy-policy/">privacy policy</a> applies. You can disconnect Spotify in the music settings.</p>
     <h2>Other services</h2>
-    <p>The separate demo, Verse Reading Desk and GitHub have their own access and data practices. The on-device guarantee applies only to chill mode on this site.</p>
+    <p>The separate demo and GitHub have their own access and data practices. The on-device guarantee applies only to chill mode on this site.</p>
     <h2>Contact</h2>
     <p>If you email us, we use your address and message to respond. For privacy questions, write to <a href="mailto:jordan@prosodylabs.com.au">jordan@prosodylabs.com.au</a>.</p>
   </article>

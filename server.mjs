@@ -34,12 +34,13 @@ async function mochi(path, origin, preview) {
 export function site({ root = 'out', origin, preview = true } = {}) {
   const files = new Map()
   for (const name of new Bun.Glob('**/*').scanSync({ cwd: root, onlyFiles: true })) {
+    // Previous review builds may have left unpublished downloads in the export.
+    if (/^(?:verse|research\/verse|blog\/verse|editions|examples\/core)\//.test(name)) continue
     const file = Bun.file(`${root}/${name}`)
     files.set('/' + name, file)
     if (name === 'index.html' || name.endsWith('/index.html')) files.set('/' + name.slice(0, -'index.html'.length), file)
   }
   if (!files.has('/')) throw Error('No static export: run bun run build first')
-  if (files.has('/editions/verse/article.html')) files.set('/blog/verse/', files.get('/editions/verse/article.html'))
   return async function handle(request) {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
     const { pathname: path, search, searchParams: params } = new URL(request.url)
@@ -55,16 +56,11 @@ export function site({ root = 'out', origin, preview = true } = {}) {
         return new Response('Mochi is temporarily unavailable.', { status: 502 })
       }
     }
-    if (path === '/blog/verse/' && !files.has(path)) return redirect('/verse/')
     const file = files.get(path)
     if (!file) return new Response(files.get('/404.html') ?? 'Not found', { status: 404 })
     const headers = new Headers({ 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-cache' })
     if (preview) headers.set('X-Robots-Tag', 'noindex, nofollow')
     if (path.startsWith('/_next/static/')) headers.set('Cache-Control', 'public, max-age=31536000, immutable')
-    if (/\.(lean|verse)$/.test(path)) {
-      headers.set('Content-Type', 'text/plain; charset=utf-8')
-      headers.set('Content-Disposition', `attachment; filename="${path.split('/').pop()}"`)
-    }
     return new Response(file, { headers })
   }
 }

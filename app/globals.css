@@ -120,7 +120,7 @@ main { flex: 1; }
 .entry blockquote { padding-left: 1rem; border-left: 2px solid var(--rule-strong); }
 .entry .actions { margin-top: 1.1rem; }
 .instruments { margin-top: 3.7rem; }
-.programmes, .instrument-list { border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; padding-top: 2rem; }
+.programmes, .instrument-list { border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, 1fr); gap: 5%; padding-top: 2rem; }
 .programmes .arrow, .instrument-list .arrow { color: var(--blue); width: .58em; height: .58em; vertical-align: .05em; }
 .programmes p, .instrument-list p { margin-top: .8rem; font-size: 1.15rem; }
 

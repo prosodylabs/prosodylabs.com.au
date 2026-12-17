@@ -10,8 +10,6 @@ export default function Mimir() {
     <h2>Listening for the difference</h2>
     <p>Suppose the decoder recovers every word but moves the strongest emphasis from <em>you’re</em> to <em>coming</em>. A listener asked to write down what they heard might score both recordings equally well. Ask which part of the message the speaker is questioning and the answers may differ.</p>
     <p>We study what happens to pitch, timing and relative loudness as we change the amount of information the codec can keep. Comparing the original and reconstructed signals tells us what changed in the sound. Listening tests tell us which changes mattered to someone hearing it.</p>
-    <h2>Mimir and Mimi</h2>
-    <p>Our codec, Mimir, is distinct from Kyutai’s Mimi. The amplitude experiment in the Verse paper uses Kyutai’s published codec, not ours.</p>
-    <Links links={[{ label: 'Verse', href: '/verse/' }, { label: 'All research', href: '/research/' }]} />
+    <Links links={[{ label: 'All research', href: '/research/' }]} />
   </article>
 }
