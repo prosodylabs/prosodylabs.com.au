@@ -26,3 +26,6 @@ backend/data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local publication builds (may include pre-release manuscripts).
+public/editions/

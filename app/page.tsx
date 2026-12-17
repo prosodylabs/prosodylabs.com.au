@@ -1,13 +1,13 @@
-import Link from 'next/link'
-import { Ledger } from '@/components/ledger'
+import { Programmes, Publications } from '@/components/ledger'
 import { Action, Arrow } from '@/components/links'
 import { Resonator } from '@/components/resonator'
 import { freehand } from '@/lib/research'
+import { edition, introduction } from '@/lib/edition'
 
 const instruments = [
-  { name: 'Verse', href: '/verse/', copy: 'Write and check claims about a text, a corpus or a spoken reading.' },
-  { name: 'Mochi', href: '/mochi/', copy: 'Meet the first of the Inklings, a little resonator that moves to the sounds around you.' },
-  { name: 'FreeHand', href: freehand, copy: 'A minimal agent harness with one Bash tool. Our fork of Microsoft’s FreeHand.' },
+  { name: 'Mochi', href: '/mochi/', copy: 'Meet our first inkling. Turn on your microphone and watch how Mochi moves to the sounds around you.' },
+  { name: 'Verse', href: edition ? introduction.href : '/verse/', copy: edition ? 'Move a line break in Shakespeare and check the result against a director’s instructions.' : 'See how to check the wording and line breaks of a rehearsal script using Lean.' },
+  { name: 'FreeHand', href: freehand, copy: 'Our fork of Microsoft’s minimal agent harness. The model has one tool, Bash, and manages its own context.' },
 ]
 
 export default function Home() {
@@ -15,24 +15,22 @@ export default function Home() {
     <section className="intro">
       <div>
         <h1>Prosody Labs</h1>
-        <p>An independent research laboratory in Perth, Western Australia, working on formal verification for language and prosody, interactive voice companions, and non-linear recurrent architectures.</p>
+        <p>We’re an independent research laboratory in Perth, Western Australia. We study how people convey meaning through the words they choose and the way they say them, and how machines might do the same.</p>
       </div>
       <Resonator />
     </section>
     <section>
-      <div className="section-heading">
-        <h2>Research</h2>
-        <Action href="/research/" label="All research" />
-      </div>
-      <Ledger />
+      <div className="section-heading"><h2>Research</h2><Action href="/research/" label="All research" /></div>
+      <Programmes />
     </section>
+    <Publications />
     <section className="instruments">
-      <div className="section-heading"><h2>Instruments &amp; Open Software</h2></div>
+      <div className="section-heading"><h2>Software &amp; experiments</h2></div>
       <div className="instrument-list">
-        {instruments.map(({ name, href, copy }) => <Link prefetch={false} key={name} href={href}>
+        {instruments.map(({ name, href, copy }) => <a key={name} href={href}>
           <h3>{name} <Arrow external={href.startsWith('https:')} /></h3>
           <p>{copy}</p>
-        </Link>)}
+        </a>)}
       </div>
     </section>
   </>

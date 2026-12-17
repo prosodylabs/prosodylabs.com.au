@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { frame } from '@/public/mochi/mascot.js'
 import { Arrow } from './links'
 
@@ -24,7 +23,7 @@ function trace(phase: number) {
 }
 
 export function Resonator() {
-  return <Link prefetch={false} href="/mochi/" className="resonator">
+  return <a href="/mochi/" className="resonator">
     <div className="plot" aria-hidden="true">
       <svg viewBox="0 0 480 300" fill="none">
         <defs>
@@ -47,5 +46,5 @@ export function Resonator() {
       <span className="inkling" dangerouslySetInnerHTML={{ __html: ink }} />
     </div>
     <span className="meet">Meet Mochi <Arrow /></span>
-  </Link>
+  </a>
 }

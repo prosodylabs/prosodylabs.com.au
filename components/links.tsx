@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type { Resource } from '@/lib/research'
 
 export function Arrow({ external = false }: { external?: boolean }) {
@@ -8,7 +7,7 @@ export function Arrow({ external = false }: { external?: boolean }) {
 }
 
 export function Action({ href, label }: Resource) {
-  return <Link prefetch={false} href={href} className="action">{label} <Arrow external={href.startsWith('https:')} /></Link>
+  return <a href={href} download={/\.(lean|verse)$/.test(href) || undefined} className="action">{label} <Arrow external={href.startsWith('https:')} /></a>
 }
 
 export function Links({ links }: { links: Resource[] }) {

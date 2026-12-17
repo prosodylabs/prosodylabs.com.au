@@ -9,13 +9,9 @@ export default function About() {
     <h1>About</h1>
     <p className="lead">Prosody Labs is an independent research laboratory in Perth, Western Australia.</p>
     <p>Jordan Hill, our founder, is a PhD candidate in Artificial Intelligence at The University of Western Australia. His research draws on philosophy, computer science and linguistics.</p>
-    <h2>Research areas</h2>
-    <h3>Formal Verification &amp; Language</h3>
-    <p>Which claims about a text can we check exactly? <Link prefetch={false} href="/verse/">Verse</Link> separates those claims from ones that depend on a particular corpus, performance or reader.</p>
-    <h3>Prosodic Speech &amp; Companions</h3>
-    <p>We study how rhythm, stress and timing shape a spoken exchange. <Link prefetch={false} href="/mochi/">Mochi</Link>, our first inkling, explores how a companion can respond to sound without speaking.</p>
-    <h3>Non-Linear Recurrent Architectures</h3>
-    <p>We investigate how recurrent systems carry information through time, and how their internal state changes as they encounter a sequence of sounds or words.</p>
+    <h2>What we study</h2>
+    <p>We study how people convey meaning in speech and writing. In <Link href="/research/wren/">Wren</Link> we investigate how a language model can reconsider an interpretation. In <Link href="/research/mimir/">Mimir</Link> we ask which details of a voice survive compression. <Link href="/verse/">Verse</Link> gives us a way to say precisely what we have checked in either case.</p>
+    <p>Some of our work is easier to try than to describe. <a href="/mochi/">Mochi</a> is a little resonator that moves to the sounds around you. The <a href="/mochi/?demo">conversation demo</a> runs separately and requires sign-in.</p>
     <h2>Contact</h2>
     <Links links={[
       { label: 'jordan@prosodylabs.com.au', href: 'mailto:jordan@prosodylabs.com.au' },
