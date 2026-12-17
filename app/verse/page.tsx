@@ -4,14 +4,14 @@ import { desk, verseAccess, verseRepo, wiki } from '@/lib/research'
 
 export const metadata = {
   title: 'Pure Verse v0.3',
-  description: 'A 36-theorem Lean 4.14.0 verification language and checker for textual structure, empirical warrant, and spoken prosody.',
+  description: 'A verification language for soft constraints in text, speech, and code, with a core in Lean 4.14.0 (10 verified modules).',
 }
 
 export default function Verse() {
   return <article className="reader">
-    <p className="eyebrow">Pure Verse · v0.3 · Lean 4.14.0 (36 public theorems)</p>
+    <p className="eyebrow">Pure Verse · v0.3 · Lean 4.14.0 (10 verified modules)</p>
     <h1>Verse</h1>
-    <p className="lead">Verse is a formal verification language and mechanised Lean 4.14.0 core for claims in linguistics, literature, philology, and spoken prosody.</p>
+    <p className="lead">Verse is a verification language for soft constraints in text, speech, and code. Its Lean 4 core distinguishes formal rules from empirical evidence and the judgements of readers, listeners, and reviewers.</p>
     <Links links={[
       { label: 'Blog post', href: '/blog/verse/' },
       { label: 'Paper', href: '/research/verse/' },
@@ -31,9 +31,9 @@ export default function Verse() {
     <h3>Reflection-verified paired edits</h3>
     <p>Bind a declared edit plan to two verbatim rendered outputs. Lean 4 proves full soundness and completeness between the compiled pair checker and its relational specification.</p>
     <h3>Monotone Empirical Backbones</h3>
-    <p>Pin the corpus table and register-scoped grammar rules behind a claim. Four ordered warrant grades (Direct Attest, Scoped Attest, Grammar Analogy, Unattested) stay orthogonal to citation mismatches and grammatical contradictions, with machine-checked monotonicity proofs under corpus and non-contradicting grammar extension.</p>
+    <p>Pin the corpus table and register-scoped grammar rules behind a claim. Five ordered warrant grades (Multi-Work Attest, Single-Work Attest, Scoped Attest, Grammar Analogy, Unattested) describe how well the evidence supports a claim. Citation errors and grammatical contradictions fail separately. Lean proves that adding corpus records or non-contradicting grammar rules cannot lower the grade of an uncited claim.</p>
     <h3>Observers</h3>
-    <p>Evaluate contextual compatibility per attributed listener or editor. Two listeners can disagree on a medial break in <em>Hamlet</em> (III.1.56) without collapsing into a manufactured conflict, and uncollected observations stay strictly unassessed.</p>
+    <p>Evaluate contextual compatibility per attributed listener or editor. When two qualified listeners disagree on a medial break in <em>Hamlet</em> (III.1.56), provenance-graded corroboration preserves their dissent: the panel verdict is <code>contested</code>, even if a majority agrees with one listener. A listener who made no report remains unassessed.</p>
     <h3>Typed Judges &amp; Trust Tiers</h3>
     <p>An optional Judge extension validates externally produced closed-option receipts in two phases: Phase 1 checks canonical 64-hex SHA-256 forward and swapped-order digests before Phase 2 checks abstention, conformal singleton sets, confidence floors, and swap agreement. Every result carries a typed trust tier (Pure Formal, Empirical, or Judged), and Lean 4 proves universally that composing a judged claim never elevates back to Pure Formal.</p>
 
