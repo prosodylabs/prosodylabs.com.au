@@ -1,0 +1,7 @@
+.git
+.next
+node_modules
+out
+*.tsbuildinfo
+.env*
+public/editions
