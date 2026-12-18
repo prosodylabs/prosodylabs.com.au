@@ -5,13 +5,17 @@ export default function Wren() {
   return <article className="reader">
     <p className="eyebrow">Research / Language modelling</p>
     <h1>Wren</h1>
-    <p className="lead">Read this sentence once: <em>The old man the boats.</em></p>
-    <p>If you pictured an old man, you probably went back to the beginning. This time <em>the old</em> are the people and <em>man</em> is what they do. The last two words changed how you read the first three.</p>
-    <h2>Reusing a network</h2>
-    <p>Wren is a family of language models with a recurrent core. A conventional stack of layers hands its result from one layer to the next. In Wren, part of the network can take another turn with its own result. The same weights act on a different state.</p>
-    <p>We want to know when that extra computation helps. One way to ask is to give two models the same budget, spend it on more layers in one and more passes through a shared set of layers in the other, then compare what each can predict.</p>
-    <h2>What counts as a better answer?</h2>
-    <p>A model might finish the sentence correctly without recognising the ambiguity. Ask it instead to rewrite the line without the ambiguity. We can check that it replaced <em>man</em> with <em>crew</em> by comparing two strings. Deciding whether the rewrite has kept the meaning takes a different kind of evidence.</p>
+    <p className="lead">In a conventional language model, every step runs once through a fixed stack of layers before the model predicts what comes next, whether the continuation is routine or genuinely difficult.</p>
+    <p>Wren is a family of language models built around a recurrent core. In a standard stack, each layer hands its output to the next layer once. In Wren, a shared block of weights acts repeatedly on a carried hidden state before the model commits to an output. That recurrence operates over hidden states rather than re-reading the input words: each pass updates an internal representation already altered by the pass before it.</p>
+    <h2>More layers or more passes</h2>
+    <p>Extra computation almost always helps when nothing is held constant, so the central question in Wren is comparative. Given the same budget, when does spending computation on repeated passes through shared weights beat a deeper stack of separate layers, and when does it fall short?</p>
+    <p>Even within one recurrent model, more passes are not automatically better. On a predictable continuation, an early pass may already settle the output; on a knotty passage, further updates may sharpen the prediction; and past some point, continuing to iterate can leave the answer unchanged or degrade it. The programme studies where those boundaries fall across different contexts: which predictions benefit from further internal steps, and which gain nothing from delay.</p>
+    <h2>Deciding when to stop</h2>
+    <p>Knowing which pass was best is straightforward in hindsight, once the correct continuation is known. Choosing at inference time whether to take another pass, without seeing the answer, is a different problem altogether.</p>
+    <p>Wren separates the two questions. A recurrent core may be able to refine its state when given extra steps while still lacking a reliable signal for when further computation has stopped paying off. Investigating how features of the model’s own changing state might guide that decision is part of the programme, not a solved capability.</p>
+    <h2>Measuring what changed</h2>
+    <p>Average prediction loss across a large corpus can tell you whether one architecture predicts better overall, yet it says little about which local judgements changed. A model can supply a plausible continuation on a tricky sentence without resolving the grammatical structure behind it.</p>
+    <p>Asking more specific questions — for example, prompting a model to rewrite an ambiguous line under an explicit constraint — runs into an evidential boundary that recurs across Prosody Labs. Some properties of the resulting text can be checked mechanically, including in Lean; deciding whether the rewrite kept the original meaning calls for human judgement rather than formal proof.</p>
     <Links links={[{ label: 'All research', href: '/research/' }]} />
   </article>
 }

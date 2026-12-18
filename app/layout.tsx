@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: { default: 'Prosody Labs', template: '%s · Prosody Labs' },
-  description: 'An independent laboratory in Perth, Western Australia, researching language models, speech coding and formal verification of language.',
+  description: 'An independent research laboratory in Perth, Western Australia, studying recurrent language models, neural speech coding and formal verification of claims about language.',
   icons: { icon: '/mochi/icon.svg' },
 }
 
