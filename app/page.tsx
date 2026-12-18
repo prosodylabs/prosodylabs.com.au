@@ -4,8 +4,8 @@ import { Resonator } from '@/components/resonator'
 import { freehand } from '@/lib/research'
 
 const instruments = [
-  { name: 'Mochi', href: '/mochi/', copy: 'The lab’s first inkling: a hand-drawn resonator that moves locally in your browser to sound from your microphone. A separate conversational demo requires sign-in.' },
-  { name: 'FreeHand', href: freehand, copy: 'A fork of Microsoft’s minimal agent harness, maintained on GitHub. The model works through a single Bash tool and manages its own context.' },
+  { name: 'Mochi', href: '/mochi/', copy: 'Our first inkling. With your permission, Mochi moves to the sounds your microphone picks up. The audio stays in your browser.' },
+  { name: 'FreeHand', href: freehand, copy: 'Our fork of Microsoft’s minimal agent harness. The model works through a single Bash tool and manages its own context.' },
 ]
 
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
     <section className="intro">
       <div>
         <h1>Prosody Labs</h1>
-        <p>An independent research laboratory in Perth, Western Australia. In speech and writing, meaning unfolds in time: a brief pause or shift in stress can reverse what the bare words seem to say, and a difficult problem may call for repeated updates to a model’s internal state before it answers. The lab studies neural speech coding, recurrent language models and what claims about language can be verified formally.</p>
+        <p>We’re an independent research laboratory in Perth, Western Australia. A pause or a shift in stress can change what we mean without changing a word. We study how machines might pick up on such differences and how to tell whether they have.</p>
       </div>
       <Resonator />
     </section>
