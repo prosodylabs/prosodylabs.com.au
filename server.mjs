@@ -38,12 +38,13 @@ export function site({ root = 'out', origin, preview = true } = {}) {
   for (const name of new Bun.Glob('**/*').scanSync({ cwd: root, onlyFiles: true })) {
     // Previous review builds may have left unpublished downloads in the export.
     if (/^(?:verse|research\/verse|editions|examples\/core)\//.test(name)) continue
-    if (name.startsWith('blog/verse/') && !/^blog\/verse\/(index\.html|article\.pdf|Try\.lean|edition\.json)$/.test(name)) continue
+    if (name.startsWith('blog/verse/') && !/^blog\/verse\/(index\.html|article\.pdf|Try\.lean|edition\.json|proof\/index\.html)$/.test(name)) continue
     const file = Bun.file(`${root}/${name}`)
     files.set('/' + name, file)
     if (name === 'index.html' || name.endsWith('/index.html')) files.set('/' + name.slice(0, -'index.html'.length), file)
   }
   if (!files.has('/')) throw Error('No static export: run bun run build first')
+  if (files.has('/blog/verse/proof/') && !files.has('/blog/verse/')) throw Error('Orphaned Verse proof tour')
   if (files.has('/blog/verse/') && !preview) {
     const edition = JSON.parse(readFileSync(`${root}/blog/verse/edition.json`, 'utf8'))
     if (edition.review !== false) throw Error('Private article: rebuild for release before serving publicly')
