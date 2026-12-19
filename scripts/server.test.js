@@ -37,8 +37,22 @@ test('only an explicit article build lists the post; review bundles cannot run i
     expect((await (await get(path)).text()).includes('href="/blog/verse/"')).toBe(enabled)
   }
   const article = await get('/blog/verse/')
+  const tour = await get('/blog/verse/proof/')
+  const hasTour = enabled && (await edition.json()).proofTour === true
+  expect(tour.status).toBe(hasTour ? 200 : 404)
+  expect((await get('/blog/verse/proof/Signal.lean')).status).toBe(404)
   if (!enabled) return expect(article.status).toBe(404)
   const html = await article.text()
+  expect(html.includes('href="proof/"')).toBe(hasTour)
+  if (hasTour) {
+    const page = await tour.text()
+    expect(page).toContain('href="../"')
+    expect(page).toContain('One reading, two comparisons')
+    expect(page.match(/VerseAudit\.checked/g)).toHaveLength(4)
+    expect(page).not.toMatch(/\/home\/|canvas\.prosodylabs|Reading Desk|sorryAx/)
+    expect(tour.headers.get('x-robots-tag')).toContain('noindex')
+    expect((await get('/blog/verse/proof')).headers.get('location')).toBe('/blog/verse/proof/')
+  }
   expect(html).toContain('id="breaks"')
   expect(html).toContain('id="pronunciation"')
   expect(html).not.toContain('verse.prosodylabs.com.au')

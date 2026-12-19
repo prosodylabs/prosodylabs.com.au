@@ -37,7 +37,7 @@ on that registered origin. It does not publish a site or change ingress auth.
 
 `DOCUMENTS=$HOME/Documents bun run article` builds a **private review** export from
 committed `verse-blog` and `verse` main snapshots. Use the blog's Lean, Pandoc,
-LaTeX and uv build environment. Only the post, PDF, Lean examples and build
+LaTeX and uv build environment. Only the post, PDF, Lean examples, optional proof tour and build
 metadata go in `out/blog/verse/`. The print and web versions share a temporary
 availability correction. No changes are made to Editor, and no private application,
 notebook, technical paper or credentials belong in the export. Run `bun run test`
@@ -48,3 +48,20 @@ After editorial approval and release of the code and issue tracker, rebuild with
 `ARTICLE_RELEASE=yes bun run article` for the unmodified announcement. This checks
 anonymous access but does not publish anything. A normal `bun run build` skips the
 post entirely; keep `out/` out of Git and the container context.
+
+### The proof tour
+
+When the committed Verse snapshot contains `examples/core/proof-tour`, the article
+build also generates `/blog/verse/proof/`. The standalone page contains the source
+of the worked examples, recorded results of four native checks, and the audits of
+four Lean theorems. The browser never runs Lean. A private build can test an
+unmerged, **reviewed** Verse commit from the local Verse repository:
+
+```sh
+DOCUMENTS=$HOME/Documents VERSE_REVIEW_REV="$(git -C "$HOME/Documents/verse" rev-parse feature/proof-tour)" bun run article
+bun run test
+```
+
+The resolved commit supplies both the article checker
+and the demo generator, which execute locally. Release builds refuse this override.
+The normal export still omits the article and the tour.
